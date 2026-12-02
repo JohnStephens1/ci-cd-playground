@@ -20,7 +20,7 @@ FROM python:3.13.18-slim-trixie AS runtime
 
 # apply OS security updates
 RUN apt-get update \
-    && apt-get install -y --only-upgrade apt zlib1g \
+    && apt-get install -y --only-upgrade apt zlib1g libzstd1 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
